@@ -8,7 +8,7 @@ import { getAllPosts, getPost, getPostsForCategory, getRelated, readingTime, typ
 import { headings, renderMarkdown, withHeadingIds } from "@/lib/markdown";
 import { categories, categoryByKey, categoryByPath, site, type Category } from "@/lib/site";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 type Params = { path: string[] };
