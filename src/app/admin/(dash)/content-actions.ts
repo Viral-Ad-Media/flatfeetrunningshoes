@@ -46,7 +46,7 @@ export type ContentPayload = z.input<typeof Payload>;
 export type SaveResult = { ok?: boolean; id?: string; error?: string; score?: number; savedAt?: string; status?: string };
 
 const table = (t: ItemType) => (t === "post" ? posts : pages);
-const capFor = (t: ItemType) => (t === "post" ? "edit_posts" : "edit_pages") as const;
+const capFor = (t: ItemType): "edit_posts" | "edit_pages" => (t === "post" ? "edit_posts" : "edit_pages");
 
 async function usedKeywords(type: ItemType, id: string | null) {
   const db = requireDb();

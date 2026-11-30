@@ -19,7 +19,7 @@ export async function saveSettings(values: Partial<Record<SettingKey, string>>) 
 }
 
 /** Form-friendly wrapper used by the Settings screens. */
-export async function saveSettingsForm(_prev: { ok?: boolean; error?: string }, form: FormData) {
+export async function saveSettingsForm(_prev: { ok?: boolean; error?: string }, form: FormData): Promise<{ ok?: boolean; error?: string }> {
   const values: Partial<Record<SettingKey, string>> = {};
   for (const [k, v] of form.entries()) if (k in DEFAULT_SETTINGS) values[k as SettingKey] = String(v);
   // Unchecked checkboxes are not sent.
@@ -29,7 +29,7 @@ export async function saveSettingsForm(_prev: { ok?: boolean; error?: string }, 
 }
 
 /** Quick Draft on the dashboard. */
-export async function quickDraft(_prev: { ok?: boolean; error?: string; id?: string }, form: FormData) {
+export async function quickDraft(_prev: { ok?: boolean; error?: string; id?: string }, form: FormData): Promise<{ ok?: boolean; error?: string; id?: string }> {
   const me = await requireUser();
   if (!can(me.role, "edit_posts")) return { error: "Not allowed." };
   const { posts } = await import("@/db/schema");
