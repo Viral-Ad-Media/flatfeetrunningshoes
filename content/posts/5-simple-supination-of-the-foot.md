@@ -2,55 +2,139 @@
 title: 5 Simple Facts About Supination of the Foot: Causes, Solutions and Tips
 description: What supination (underpronation) is, how to spot it, what causes it, and the shoe features and exercises that help.
 categories: supination
+tags: supination, underpronation, running shoes, foot health
 image: /uploads/2026/07/5-simple-supination-of-the-foot-thumbnail-1.jpg
-imageAlt: Diagram of a foot rolling outward in supination
+imageAlt: Diagram of supination of the foot rolling outward
 published: 2022-06-12
-updated: 2026-09-03
+updated: 2026-11-30
+focusKeyword: supination of the foot, supination, underpronation
+seoTitle: Supination of the Foot: 5 Simple Facts and Proven Fixes
+seoDescription: Supination of the foot means it rolls outward as you land. Learn 5 simple facts about causes, signs and the shoes, stretches and drills that help most.
 ---
-Most foot advice for runners focuses on overpronation. But some feet do the opposite: they roll outward. This is called supination, or underpronation, and it comes with its own set of problems.
+Supination of the foot gets far less attention than overpronation, but it causes its own set of problems. Instead of rolling inward after landing, a supinating foot stays on its outer edge or rolls outward. The result is less shock absorption and more stress on the outside of the foot, ankle and leg.
 
-![Supination of the foot](/uploads/2022/06/supination-1.jpg)
+This guide covers five simple facts about supination: what it is, what causes it, how to spot it, the problems it can cause and the shoes, stretches and drills that help.
 
-## 1. What supination is
+## Fact 1: Supination is the opposite of overpronation
 
-When you land, your foot naturally rolls slightly inward to absorb shock. With supination, the foot stays on its outer edge or rolls outward instead. Your weight is carried along the outside of the foot and you push off from the smaller toes rather than the big toe.
+When you walk or run, your foot naturally rolls inward a little after the heel lands. This is pronation, and it helps absorb shock.
 
-Supination is more common in people with **high, rigid arches**. It's less common in people with flat feet, but it can still happen, for example after an ankle injury.
+Supination of the foot, also called underpronation, is when that inward roll does not happen enough. The foot stays on its outer edge, landing and pushing off from the little toe side. The arch stays high and rigid, which means it does not flex and absorb impact as well as it should.
 
-## 2. How to spot it
+It helps to think of three positions:
 
-- Your shoes wear mostly on the **outer edge** of the sole
-- Your shoes tilt **outward** when placed on a flat surface
-- You get frequent **ankle sprains** or feel unstable on uneven ground
-- You have pain along the **outside of the foot**, ankle or knee
-- Calluses form on the outer edge of the foot or under the little toe
+- **Overpronation:** the foot rolls inward too much.
+- **Neutral:** the foot rolls inward a healthy amount.
+- **Supination:** the foot rolls inward too little or rolls outward.
 
-![Supinated foot alignment](/uploads/2022/06/supination-2.jpg)
+![Diagram of supination, neutral and pronation foot positions](/uploads/2022/06/supination-1.jpg)
 
-## 3. What causes it
+If you have flat feet, you are more likely to overpronate than supinate. Our guide to [flat feet vs overpronation](/flat-feet-vs-overpronation-differences/) explains the other end of the scale.
 
-- **High, rigid arches**, often inherited
-- **Previous ankle sprains** that left the ankle weak or stiff
-- **Tight calves and Achilles tendons**
-- **Weak foot and lower-leg muscles**
-- **Worn-out shoes** that have broken down on the outer edge
+## Fact 2: High arches are the most common cause
 
-## 4. Problems it can cause
+Supination has several common causes:
 
-Because a supinated foot absorbs less shock, more force travels up the leg. That can contribute to ankle sprains, Achilles tendon pain, iliotibial (IT) band pain, plantar fasciitis and stress fractures in the outer foot bones.
+- **High, rigid arches.** The most common cause. A high arch does not flatten enough to absorb shock.
+- **Inherited foot shape.** Foot structure tends to run in families.
+- **Tight calves and Achilles tendon**, which limit ankle movement.
+- **Past ankle sprains**, which can weaken the muscles on the outside of the ankle.
+- **Worn shoes** that tilt outward.
+- **Some neurological conditions**, which can change foot shape and muscle balance.
 
-## 5. Solutions that help
+![Five foot positions from overpronation to oversupination](/uploads/2022/06/supination-2.jpg)
 
-**Choose cushioned neutral shoes.** Supinators generally do best in well-cushioned neutral shoes with a flexible forefoot. Avoid stability shoes designed to stop inward rolling, as they can make supination worse. Popular cushioned neutral lines include the Brooks Glycerin, Mizuno Wave Rider and Adidas Ultraboost.
+## Fact 3: There are clear signs to look for
 
-**Add cushioned insoles.** A soft insole with a moderate arch and a good heel cup can help spread pressure and absorb shock.
+You may supinate if you notice:
 
-**Stretch and strengthen.** Try daily calf stretches, ankle circles, single-leg balance, resistance-band eversion exercises (pushing the foot outward against a band) and toe raises.
+- Shoes wearing heavily on the outer edge of the heel and forefoot
+- Shoes tilting outward when placed on a flat surface
+- Calluses on the outside of the foot or under the little toe
+- Frequent ankle rolls or sprains
+- Pain on the outside of the foot, ankle or knee
 
-**Replace shoes on time.** Worn outer edges make supination worse. See [how often to replace running shoes](/how-often-should-you-replace-running/).
+A quick check: wet your feet and stand on dark paper. A print that shows only the heel, the ball of the foot and a thin strip on the outside suggests a high arch, which often goes with supination.
 
-**Get assessed.** A gait analysis or a podiatrist visit can confirm whether you supinate and whether custom orthotics would help.
+## Fact 4: Supination of the foot can lead to injuries
+
+Because the foot absorbs less shock, more force travels up the leg. Common problems linked to supination include:
+
+- **Ankle sprains**, as the foot is already tilted outward.
+- **Plantar fasciitis**, as the high arch stays tight. See our [plantar fasciitis guide](/plantar-fasciitis-causes-and-simple-home/).
+- **Iliotibial band syndrome**, which causes pain on the outside of the knee.
+- **Shin splints**, especially on the outside of the shin. Read [shin splints: 5 things to know](/shin-splints-5-things-to-know/).
+- **Stress fractures** in the foot or lower leg from repeated impact.
+- **Calluses and bunionettes** on the outside of the foot.
+
+The [NHS advice on foot pain](https://www.nhs.uk/conditions/foot-pain/) suggests rest, comfortable shoes and seeing a GP if pain does not improve in a couple of weeks.
+
+## Fact 5: The right shoes and exercises help
+
+### Choose cushioned neutral shoes
+
+People who supinate need shock absorption more than control. Look for:
+
+- **Generous cushioning**, especially at the heel and forefoot.
+- **A neutral design** with no firm medial post or guide rails.
+- **Flexibility** through the forefoot so the foot can move naturally.
+- **A curved or semi-curved shape** that suits a high arch.
+
+Avoid stability or motion-control shoes. They push the foot outward, which is the opposite of what a supinating foot needs.
+
+Long-running cushioned neutral lines that suit many supinators include:
+
+![ASICS Gel-Nimbus cushioned neutral running shoe](/uploads/2022/06/Gel-Nimbus-23.jpg)
+
+- **ASICS Gel-Nimbus** for plush cushioning.
+- **Brooks Ghost and Glycerin** for soft, smooth rides.
+- **Hoka Clifton** for lightweight, high-stack cushioning.
+- **New Balance 880** for a dependable daily trainer.
+
+![Hoka Clifton cushioned running shoe](/uploads/2022/06/Clifton-8.jpg)
+
+![Brooks Ghost neutral running shoe](/uploads/2022/06/Ghost-14.jpg)
+
+### Add cushioned insoles if needed
+
+Soft, cushioned insoles with a gentle arch contour can add shock absorption. Avoid firm, high-arched orthotics unless a podiatrist recommends them.
+
+### Stretch and strengthen
+
+1. **Calf stretch:** 30 seconds each side, knee straight and bent.
+2. **Plantar fascia stretch:** pull your toes back gently, hold 30 seconds.
+3. **Ankle eversion with a band:** turn the foot outward against light resistance, 3 sets of 15.
+4. **Single-leg balance:** 30 seconds each side to build ankle stability.
+5. **Foot rolling:** roll the arch over a ball for one to two minutes.
+
+### Adjust your running
+
+- Shorten your stride and increase your cadence slightly to land more softly.
+- Mix in softer surfaces like grass and trails.
+- Build mileage gradually, especially after an ankle sprain.
+
+## Supination and walking shoes
+
+Supination of the foot does not only matter for running. Many people who supinate feel it most in everyday shoes with thin, hard soles. Choose walking shoes and work shoes with a cushioned midsole and a flexible forefoot, and avoid shoes with a firm wedge under the arch. If your shoes wear quickly on the outer edge, replace them sooner, as a tilted shoe pushes the foot even further outward.
+
+## Frequently asked questions
+
+### Can you have flat feet and supinate?
+
+It is uncommon but possible, especially after injury or with certain muscle imbalances. Most people with flat feet overpronate instead.
+
+### Is supination worse than overpronation?
+
+Neither is always worse. Supination tends to cause impact-related injuries and ankle sprains, while overpronation tends to cause strain on the arch and inner leg.
+
+### Should supinators use orthotics?
+
+Some benefit from cushioned or custom orthotics. Firm, off-the-shelf arch supports designed for flat feet are usually not a good fit.
+
+### How do I know which shoes I need?
+
+A gait analysis at a running store or with a physiotherapist is the most reliable way. Old shoe wear patterns are a good clue too.
 
 ## The bottom line
 
-Supination is the opposite of overpronation and needs the opposite approach: more cushioning and flexibility, not more correction. Pick a cushioned neutral shoe, strengthen your ankles and see a professional if pain or sprains keep coming back.
+Supination of the foot means the foot rolls outward instead of inward, usually because of a high, rigid arch. It reduces shock absorption and can lead to ankle sprains and impact injuries. Choose cushioned neutral shoes, add soft insoles if needed, and build ankle strength and flexibility to keep your feet healthy.
