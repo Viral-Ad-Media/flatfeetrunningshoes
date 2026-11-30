@@ -27,6 +27,8 @@ const legacyRedirects: [string, string][] = [
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  // Media uploads are sent in 3 MB pieces (see src/components/admin/upload.ts).
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({ source, destination, permanent: true }));
   },
