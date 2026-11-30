@@ -33,6 +33,8 @@ export async function saveRedirect(id: string | null, _prev: State, form: FormDa
     return { error: "A redirect for that source already exists." };
   }
   revalidatePath("/admin/rank-math/redirections/");
+  // Old URLs may be cached as 404s or as earlier redirects.
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -40,10 +42,14 @@ export async function toggleRedirects(ids: string[], enabled: boolean) {
   await requireCap("manage_options");
   if (ids.length) await requireDb().update(redirects).set({ enabled }).where(inArray(redirects.id, ids));
   revalidatePath("/admin/rank-math/redirections/");
+  // Old URLs may be cached as 404s or as earlier redirects.
+  revalidatePath("/", "layout");
 }
 
 export async function deleteRedirects(ids: string[]) {
   await requireCap("manage_options");
   if (ids.length) await requireDb().delete(redirects).where(inArray(redirects.id, ids));
   revalidatePath("/admin/rank-math/redirections/");
+  // Old URLs may be cached as 404s or as earlier redirects.
+  revalidatePath("/", "layout");
 }

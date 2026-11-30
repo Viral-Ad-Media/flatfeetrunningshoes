@@ -15,7 +15,10 @@ function diff(a: string[], b: string[]) {
   const out: { t: "same" | "del" | "add"; s: string }[] = [];
   let i = 0, j = 0;
   while (i < n && j < m) {
-    if (a[i] === b[j]) out.push({ t: "same", s: a[i++] }), j++;
+    if (a[i] === b[j]) {
+      out.push({ t: "same", s: a[i++] });
+      j++;
+    }
     else if (dp[i + 1][j] >= dp[i][j + 1]) out.push({ t: "del", s: a[i++] });
     else out.push({ t: "add", s: b[j++] });
   }

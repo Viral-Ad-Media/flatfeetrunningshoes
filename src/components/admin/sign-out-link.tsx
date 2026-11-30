@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
 export function SignOutLink() {
   const router = useRouter();
   return (
-    <a
+    <Link
       href="/admin/sign-in/?loggedout=true"
       onClick={async (e) => {
         e.preventDefault();
@@ -16,6 +17,6 @@ export function SignOutLink() {
       }}
     >
       Log Out
-    </a>
+    </Link>
   );
 }

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteChrome } from "@/components/site-chrome";
+import { getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -18,7 +19,16 @@ const poppins = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings();
+  return {
+    ...baseMetadata,
+    // Settings > Reading > "Discourage search engines from indexing this site"
+    ...(s.blog_public === "0" ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+
+const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}: Shoes, Insoles and Foot Care for Flat Feet`, template: `%s | ${site.name}` },
   description: site.description,

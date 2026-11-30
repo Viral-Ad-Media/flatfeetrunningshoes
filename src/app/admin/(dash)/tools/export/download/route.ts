@@ -4,8 +4,7 @@ import { requireCap } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
-const KINDS = ["posts", "pages", "categories", "tags", "products", "redirects", "settings", "media"] as const;
-type Kind = (typeof KINDS)[number];
+type Kind = "posts" | "pages" | "categories" | "tags" | "products" | "redirects" | "settings" | "media";
 
 /** Tools > Export: downloads site content as one JSON file (like WordPress's WXR export). */
 export async function GET(req: Request) {

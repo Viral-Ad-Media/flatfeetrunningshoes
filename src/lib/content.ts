@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { categoriesTable, posts } from "@/db/schema";
+
+import { categoriesTable, pages, posts, type PageRow } from "@/db/schema";
 import { categories as staticCategories, type Category } from "./site";
 
 export type Post = {
@@ -173,4 +174,15 @@ export async function getPostsForTag(slug: string) {
 
 export function readingTime(body: string) {
   return Math.max(1, Math.round(body.split(/\s+/).length / 220));
+}
+
+/** A published page made under Pages in the admin, or null. */
+export async function getPage(slug: string): Promise<PageRow | null> {
+  if (!db) return null;
+  try {
+    const [row] = await db.select().from(pages).where(and(eq(pages.slug, slug), eq(pages.status, "published"))).limit(1);
+    return row ?? null;
+  } catch {
+    return null;
+  }
 }
