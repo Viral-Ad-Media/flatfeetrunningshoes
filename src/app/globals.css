@@ -34,3 +34,115 @@ body {
 .prose table {
   font-size: 0.95em;
 }
+
+/* ---------- Article body ---------- */
+
+.article-body {
+  counter-reset: section;
+}
+
+.article-body .prose h2 {
+  counter-increment: section;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.article-body .prose h2::before {
+  content: counter(section, decimal-leading-zero);
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-coral);
+  background: color-mix(in srgb, var(--color-coral) 10%, white);
+  border-radius: 9999px;
+  padding: 0.3rem 0.6rem;
+  transform: translateY(-0.2rem);
+}
+
+.article-body .prose > p:first-child {
+  font-size: 1.2em;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+
+.article-body .prose img {
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px -18px rgb(15 31 51 / 0.45);
+}
+
+.article-body .prose blockquote {
+  border-left: 0;
+  border-radius: 1rem;
+  background: var(--color-sky);
+  padding: 1rem 1.5rem;
+  font-style: normal;
+  color: var(--color-navy);
+  quotes: none;
+}
+
+.article-body .prose table {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.article-body .prose thead {
+  background: var(--color-navy);
+}
+
+.article-body .prose thead th {
+  color: white;
+  padding: 0.75rem 1rem;
+}
+
+.article-body .prose tbody td {
+  padding: 0.65rem 1rem;
+}
+
+.article-body .prose tbody tr:nth-child(even) {
+  background: var(--color-sand);
+}
+
+.article-body .bottom-line {
+  margin-top: 3.5rem;
+  border-radius: 1.5rem;
+  background: var(--color-navy);
+  padding: 0.25rem 2rem 1.5rem;
+  color: rgb(255 255 255 / 0.88);
+  position: relative;
+  overflow: hidden;
+}
+
+.article-body .bottom-line::after {
+  content: "";
+  position: absolute;
+  right: -3rem;
+  top: -3rem;
+  width: 10rem;
+  height: 10rem;
+  border-radius: 9999px;
+  background: var(--color-coral);
+  opacity: 0.25;
+}
+
+.article-body .bottom-line h2 {
+  color: white;
+  margin-top: 1.75rem;
+}
+
+.article-body .bottom-line h2::before {
+  background: var(--color-coral);
+  color: white;
+}
+
+.article-body .bottom-line p,
+.article-body .bottom-line li {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.article-body .bottom-line strong,
+.article-body .bottom-line a {
+  color: white;
+}
