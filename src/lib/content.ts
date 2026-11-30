@@ -105,12 +105,18 @@ const byDateDesc = (a: Post, b: Post) => b.publishedAt.localeCompare(a.published
  */
 export const getAllPosts = cache(async (): Promise<Post[]> => {
   if (db) {
-    const rows = await db
-      .select()
-      .from(posts)
-      .where(eq(posts.status, "published"))
-      .orderBy(desc(posts.publishedAt));
-    if (rows.length) return rows.map(fromRow);
+    try {
+      const rows = await db
+        .select()
+        .from(posts)
+        .where(eq(posts.status, "published"))
+        .orderBy(desc(posts.publishedAt));
+      if (rows.length) return rows.map(fromRow);
+    } catch (e) {
+      // The database hasn't had drizzle/0001_wp_admin.sql applied yet. Serve the
+      // Markdown files rather than taking the whole site down.
+      console.error("posts query failed, using content/posts instead:", (e as Error).message);
+    }
   }
   return readFilePosts().sort(byDateDesc);
 });

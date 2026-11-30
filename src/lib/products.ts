@@ -43,6 +43,10 @@ export function toAffiliateProduct(r: ProductRow): AffiliateProduct {
 export async function getProductsByIds(ids: string[]): Promise<AffiliateProduct[]> {
   const valid = [...new Set(ids)].filter((id) => /^[0-9a-f-]{36}$/i.test(id));
   if (!db || !valid.length) return [];
-  const rows = await db.select().from(products).where(inArray(products.id, valid));
-  return rows.map(toAffiliateProduct);
+  try {
+    const rows = await db.select().from(products).where(inArray(products.id, valid));
+    return rows.map(toAffiliateProduct);
+  } catch {
+    return []; // products table not created yet
+  }
 }
