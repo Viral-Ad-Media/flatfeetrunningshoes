@@ -7,17 +7,21 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Logo } from "@/components/logo";
 import { PostCard } from "@/components/post-card";
 import { getProductsByIds, normalizeProduct, type AffiliateProduct } from "@/lib/affiliate";
-import { getRelated, readingTime, type Post } from "@/lib/content";
+import { getCategoryMaps, getRelated, readingTime, type Post } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { headings, splitBody, withSummaryBox } from "@/lib/markdown";
-import { categoryByKey, categoryByPath, site, type Category } from "@/lib/site";
+import { site, type Category } from "@/lib/site";
+import { WidgetArea } from "@/components/widget-area";
 
-export function categoryTrail(cat: Category | undefined): { href: string; label: string }[] {
+export function categoryTrail(
+  cat: Category | undefined,
+  byPath: Map<string, Category>,
+): { href: string; label: string }[] {
   const out: { href: string; label: string }[] = [];
   let c = cat;
   while (c) {
     out.unshift({ href: `/${c.path}/`, label: c.title });
-    c = c.parent ? categoryByPath.get(c.parent) : undefined;
+    c = c.parent ? byPath.get(c.parent) : undefined;
   }
   return out;
 }
@@ -50,6 +54,7 @@ const proseClasses =
   "prose prose-lg max-w-none prose-headings:scroll-mt-28 prose-headings:text-navy prose-h2:mt-14 prose-h2:text-[1.7rem] prose-h2:font-extrabold prose-h2:tracking-tight prose-h3:font-bold prose-p:text-ink/85 prose-li:text-ink/85 prose-a:font-medium prose-a:text-coral prose-a:underline-offset-4 hover:prose-a:underline prose-a:no-underline prose-strong:text-ink prose-li:marker:text-coral";
 
 export async function PostView({ post }: { post: Post }) {
+  const { byKey: categoryByKey, byPath } = await getCategoryMaps();
   const primary = post.categories.map((k) => categoryByKey.get(k)).find(Boolean);
   const allCats = post.categories.map((k) => categoryByKey.get(k)).filter((c): c is Category => Boolean(c));
   const showToc = (post as Post & { showToc?: boolean }).showToc !== false;
@@ -61,21 +66,9 @@ export async function PostView({ post }: { post: Post }) {
   const minutes = readingTime(post.body);
   const updated = post.updatedAt && post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.description,
-    image: new URL(post.image, site.url).toString(),
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    mainEntityOfPage: new URL(`/${post.slug}/`, site.url).toString(),
-    publisher: { "@type": "Organization", name: site.name },
-  };
 
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ReadingProgress targetId="article-body" />
 
       {/* Hero */}
@@ -86,7 +79,7 @@ export async function PostView({ post }: { post: Post }) {
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-20 lg:pt-12">
           <div>
-            <Breadcrumbs items={categoryTrail(primary)} />
+            <Breadcrumbs items={categoryTrail(primary, byPath)} />
             {primary && (
               <Link
                 href={`/${primary.path}/`}
@@ -213,6 +206,7 @@ export async function PostView({ post }: { post: Post }) {
                 </ul>
               </div>
             )}
+            <WidgetArea area="article-sidebar" />
           </div>
         </aside>
       </div>

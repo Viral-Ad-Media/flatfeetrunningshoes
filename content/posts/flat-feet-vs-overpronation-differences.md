@@ -2,51 +2,133 @@
 title: Flat Feet vs Overpronation: What's the Difference?
 description: Flat feet describe the shape of your foot. Overpronation describes how it moves. Here's how to tell them apart and why it matters for your shoes.
 categories: foot-health, overpronation
+tags: overpronation, foot shape, gait, flat feet
 image: /uploads/2026/09/flat-feet-vs-overpronation-differences.jpg
 imageAlt: Flat feet vs overpronation, one is a shape and the other is a movement
 published: 2026-09-08
+updated: 2026-11-30
+focusKeyword: flat feet vs overpronation, overpronate
+seoTitle: Flat Feet vs Overpronation: 4 Key Differences to Avoid Pain
+seoDescription: Flat feet vs overpronation: one is a shape, the other is a movement. Learn 4 key differences, 3 simple home tests and what each means for your running shoes.
 ---
-People often use "flat feet" and "overpronation" as if they mean the same thing. They're related, but they aren't the same, and mixing them up can lead you to the wrong shoe.
+Flat feet vs overpronation is one of the most common points of confusion for runners. The two terms are often used as if they mean the same thing, and running stores sometimes treat them that way. They are related, but they are not the same.
 
-The short version: **flat feet are a shape. Overpronation is a movement.**
+Flat feet describe the **shape** of your foot. Overpronation describes how your foot **moves** when you walk or run. You can have one without the other, and knowing which you have changes the shoes and insoles that make sense for you. This guide explains the four key differences, three simple tests you can do at home and what each answer means for your footwear.
 
-## What flat feet are
+## What are flat feet?
 
-A flat foot has a low or collapsed medial arch, so most or all of the sole touches the ground when you stand. Many people have flat feet their whole lives without any trouble. Others develop them over time through tendon wear, weight gain, pregnancy or injury.
+Flat feet, also called fallen arches or pes planus, means the inner arch of the foot is low or touches the ground when you stand. It is a description of foot structure.
 
-There are two broad types:
+Flat feet are very common. Babies are born with them, and many adults never develop a high arch. According to the [NHS guide to flat feet](https://www.nhs.uk/conditions/flat-feet/), most people with flat feet have no pain and need no treatment.
 
-- **Flexible flat feet.** The arch appears when you sit or stand on your toes and disappears when you stand normally. This is the most common type and usually isn't painful.
-- **Rigid flat feet.** The arch stays flat no matter what. This is less common and worth getting checked by a doctor or podiatrist.
+There are two main types:
 
-## What overpronation is
+- **Flexible flat feet**, where an arch appears when you sit or rise onto your toes but flattens when you stand.
+- **Rigid flat feet**, where the foot stays flat in every position. These are less common and more likely to need medical attention.
 
-Pronation is the natural inward roll of your foot after your heel lands. It's how your foot absorbs shock, so some pronation is a good thing.
+![Footprints showing a high arch, a neutral arch and flat feet](/uploads/2022/06/OVERPRONATION-1.jpg)
 
-Overpronation means the foot keeps rolling inward further, or for longer, than it can comfortably control. The ankle drops inward, the arch flattens more under load, and the lower leg rotates in. Over many miles that extra motion can add stress to the shins, knees and the tissues under the foot.
+## What is overpronation?
 
-## How they're connected
+Pronation is the natural inward roll of the foot after it lands. It is a normal and useful movement that helps absorb shock and adapt to uneven ground.
 
-Flat feet and overpronation often show up together, because a low arch gives the foot less natural structure to resist rolling in. But:
+Overpronation means the foot rolls inward further or for longer than usual. The arch flattens more, the ankle tips in, and the shin and knee often rotate inward too. Over many miles, that extra movement can add strain to the arch, the inside of the shin and the knee.
 
-- **Not everyone with flat feet overpronates.** Plenty of flat-footed runners have a stable, efficient stride.
-- **Not everyone who overpronates has flat feet.** People with normal arches can overpronate because of weak hips, tight calves or fatigue late in a run.
+Overpronation is a description of **movement**, and it can change. Fatigue, weak hips, tight calves and worn shoes can all make it worse late in a run.
 
-That's why looking at your arch alone isn't enough to choose a shoe.
+![Diagram of supination, neutral and pronation](/uploads/2022/06/supination-1.jpg)
 
-## How to tell which you have
+## Flat feet vs overpronation: 4 key differences
 
-1. **The wet footprint test.** Wet your foot and stand on a piece of paper or cardboard. A print that shows almost the whole sole suggests a low arch. It tells you about shape, not motion.
-2. **Check your old shoes.** Heavy wear along the inside edge of the forefoot and heels that tilt inward when the shoes sit on a table hint at overpronation.
-3. **Film yourself running.** Record from behind on a treadmill at an easy pace. If your ankles collapse visibly inward after each landing, you probably overpronate.
-4. **Get a gait analysis.** Many running stores and physiotherapists offer one. It's the most reliable way to see what your feet actually do.
+### 1. Shape vs movement
 
-## What it means for your shoes
+Flat feet are a shape you can see while standing still. Overpronation is a movement you can only see while walking or running.
 
-- **Flat feet, no overpronation, no pain:** a comfortable neutral shoe with a stable base is often fine. You don't need to "fix" a foot that isn't causing problems.
-- **Flat feet with overpronation:** a [stability running shoe](/running-shoes-for-flat-feet-stability-2026-guide/) with guide rails, a firmer medial side or a wider base can help control the extra roll.
-- **Pain or recurring injuries:** consider [arch support insoles](/arch-support-for-flat-feet-what/) and see a podiatrist, especially if your arch is rigid.
+### 2. You can have one without the other
+
+Many people with flat feet do not overpronate much. Their low arches are stable and move very little. Equally, people with normal or even high arches can overpronate, especially when tired.
+
+### 3. Different causes
+
+Flat feet are often inherited or develop with age, weight gain, pregnancy or injury to the tendon that supports the arch. Overpronation is linked to foot shape but also to tight calves, weak hips and glutes, fatigue and training errors. Read more in our guide to [overpronation causes](/overpronation-causes-2026/).
+
+### 4. Different solutions
+
+Flat feet without overpronation often need nothing more than comfortable, stable shoes. Overpronation is more likely to benefit from stability shoes, supportive insoles and strength work.
+
+![Supination, pronation and neutral positions compared](/uploads/2022/06/supination-2.jpg)
+
+## 3 simple tests you can do at home
+
+### 1. The wet footprint test
+
+Wet your feet and stand on a piece of dark paper or cardboard. A footprint that shows almost the whole sole suggests flat feet. This tells you about shape, not movement.
+
+### 2. The shoe wear test
+
+Look at the soles of an old pair of running shoes. Heavy wear on the inner edge of the heel and forefoot points toward overpronation. Even wear suggests a neutral gait.
+
+### 3. The video test
+
+Ask a friend to film you from behind as you run on a treadmill or a flat path. Slow it down. If your ankles clearly roll inward after landing, and your heels tilt in, you probably overpronate.
+
+None of these tests is perfect. A gait analysis at a running store or with a physiotherapist gives a clearer picture.
+
+![Running shoes worn on the inner edge](/uploads/2022/06/OVERPR.jpg)
+
+## What it means for your running shoes
+
+Here is a simple way to think about it:
+
+- **Flat feet, little or no overpronation:** a stable neutral shoe with a wide base is often enough.
+- **Flat feet with overpronation:** start with [stability running shoes for flat feet](/running-shoes-for-flat-feet-stability-2026-guide/).
+- **Normal arches with overpronation:** a mild stability shoe usually helps.
+- **Any foot with pain:** consider supportive insoles and see a professional if pain lasts.
+
+Whatever your foot type, comfort is the best guide. Research suggests runners who choose the shoe that feels most comfortable tend to do well. Our [running shoes for flat feet guide](/running-shoes-for-flat-feet-in-2026-guide/) lists seven shoe lines to try.
+
+## Can you change flat feet or overpronation?
+
+You cannot usually change the shape of an adult foot. You can, however, change how it moves. Strength work for the feet, calves and hips helps control overpronation:
+
+- **Short-foot exercise** to activate the arch muscles
+- **Calf raises** to strengthen the calf and the tendon that supports the arch
+- **Glute bridges and side-lying leg raises** to keep the knee from rolling in
+- **Single-leg balance** to train control
+
+Do these two or three times a week. Many runners notice their feet feel more stable within a couple of months.
+
+## A quick summary table
+
+If you only remember one thing from this flat feet vs overpronation guide, make it this:
+
+| | Flat feet | Overpronation |
+|---|---|---|
+| What it describes | Foot shape | Foot movement |
+| When you see it | Standing still | Walking or running |
+| Can it change? | Rarely in adults | Yes, with strength and shoes |
+| Usual fix | Comfortable, stable shoes | Stability shoes, insoles, strength work |
+
+Keep this table in mind when you shop. The flat feet vs overpronation question is really about whether you need comfort alone or comfort plus control. Answer that honestly and choosing your next pair becomes much easier.
+
+## Frequently asked questions
+
+### Is overpronation bad?
+
+Not always. Many runners overpronate without pain. It becomes a concern when it is linked to repeated injuries or discomfort.
+
+### Do all flat-footed runners need stability shoes?
+
+No. Stability shoes help most when flat feet come with clear overpronation. If your low arches are stable, a neutral shoe may suit you better.
+
+### Can insoles fix overpronation?
+
+Insoles can reduce overpronation while you wear them. See our guide to [arch support for flat feet](/arch-support-for-flat-feet-what/) for the types available.
+
+### Should I see a doctor about flat feet?
+
+See a doctor or podiatrist if your flat feet are painful, stiff, getting worse, or if only one foot has become flat.
 
 ## The bottom line
 
-Your arch height tells you what your foot looks like. Your gait tells you what it does. Choose shoes based on both, and on what feels comfortable when you run, rather than on the footprint test alone.
+When it comes to flat feet vs overpronation, remember the simple rule: flat feet are a shape, overpronation is a movement. You can have either or both. Work out which applies to you, choose shoes that match, and add strength work and insoles if you need more support.

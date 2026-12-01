@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PostCard } from "@/components/post-card";
-import { readingTime, type Post } from "@/lib/content";
+import { getCategoryMaps, readingTime, type Post } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { categories, categoryByKey, descendantKeys } from "@/lib/site";
+import type { Category } from "@/lib/site";
 
 /** Cornerstone guides for the "Start here" path, in reading order. Missing slugs are skipped. */
 const startHere = [
@@ -21,12 +21,13 @@ const shelves = [
 
 const topLevel = ["men/mens-shoes", "insoles-for-flat-feet", "men/injury", "foot-health"];
 
-function postsIn(all: Post[], path: string) {
-  const keys = new Set(descendantKeys(path));
+function postsIn(all: Post[], path: string, list: Category[]) {
+  const keys = new Set(list.filter((c) => c.path === path || c.path.startsWith(path + "/")).map((c) => c.key));
   return all.filter((p) => p.categories.some((c) => keys.has(c)));
 }
 
-export function BlogIndex({ posts }: { posts: Post[] }) {
+export async function BlogIndex({ posts }: { posts: Post[] }) {
+  const { list: categories, byKey: categoryByKey } = await getCategoryMaps();
   const [lead, ...rest] = posts;
   const alsoNew = rest.slice(0, 4);
   const bySlug = new Map(posts.map((p) => [p.slug, p]));
@@ -35,8 +36,8 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
     return p ? [{ ...s, post: p }] : [];
   });
   const topics = topLevel
-    .map((p) => categories.find((c) => c.path === p)!)
-    .map((c) => ({ c, n: postsIn(posts, c.path).length }));
+    .flatMap((p) => categories.filter((c) => c.path === p))
+    .map((c) => ({ c, n: postsIn(posts, c.path, categories).length }));
   const latestUpdate = posts.reduce((m, p) => (p.updatedAt > m ? p.updatedAt : m), "");
 
   return (
@@ -201,9 +202,9 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
 
       {/* Topic shelves */}
       {shelves.map((s, idx) => {
-        const items = postsIn(posts, s.path).slice(0, 3);
+        const items = postsIn(posts, s.path, categories).slice(0, 3);
         if (!items.length) return null;
-        const total = postsIn(posts, s.path).length;
+        const total = postsIn(posts, s.path, categories).length;
         return (
           <section key={s.path} className="mx-auto mt-20 max-w-7xl px-4">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">

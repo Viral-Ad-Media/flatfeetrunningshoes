@@ -2,14 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
-import { readingTime, type Post } from "@/lib/content";
-import { categories, type Category } from "@/lib/site";
+import { getCategoryMaps, readingTime, type Post } from "@/lib/content";
+import type { Category } from "@/lib/site";
 import { categoryTrail } from "./post-view";
 
 /** Topic hub page: a compact masthead, the newest post featured wide, then the rest in a grid. */
-export function CategoryView({ category, posts }: { category: Category; posts: Post[] }) {
-  const children = categories.filter((c) => c.parent === category.path);
-  const crumbs = categoryTrail(category);
+export async function CategoryView({ category, posts }: { category: Category; posts: Post[] }) {
+  const { list, byPath } = await getCategoryMaps();
+  const children = list.filter((c) => c.parent === category.path);
+  const crumbs = categoryTrail(category, byPath);
   const [lead, ...rest] = posts;
 
   return (

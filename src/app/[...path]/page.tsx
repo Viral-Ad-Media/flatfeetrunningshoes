@@ -3,8 +3,12 @@ import { notFound } from "next/navigation";
 import { BlogIndex } from "@/components/blog/blog-index";
 import { CategoryView } from "@/components/blog/category-view";
 import { PostView } from "@/components/blog/post-view";
-import { getAllPosts, getPost, getPostsForCategory } from "@/lib/content";
-import { categories, categoryByPath } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { PageView } from "@/components/page-view";
+import { getAllPosts, getCategoryMaps, getPage, getPost, getPostsForCategory } from "@/lib/content";
+import { followRedirect } from "@/lib/redirects";
+import { articleSchema, itemMetadata } from "@/lib/seo/meta";
+import { categories } from "@/lib/site";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -18,11 +22,13 @@ export async function generateStaticParams(): Promise<Params[]> {
 
 async function resolve(path: string[]) {
   const joined = path.join("/");
-  const category = categoryByPath.get(joined);
+  const category = (await getCategoryMaps()).byPath.get(joined);
   if (category) return { kind: "category" as const, category };
   if (path.length === 1) {
     const post = await getPost(path[0]);
     if (post) return { kind: "post" as const, post };
+    const page = await getPage(path[0]);
+    if (page) return { kind: "page" as const, page };
   }
   return null;
 }
@@ -37,26 +43,29 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       alternates: { canonical: `/${r.category.path}/` },
     };
   }
-  const p = r.post;
-  return {
-    title: p.title,
-    description: p.description,
-    alternates: { canonical: `/${p.slug}/` },
-    openGraph: {
-      type: "article",
-      title: p.title,
-      description: p.description,
-      images: [{ url: p.image }],
-      publishedTime: p.publishedAt,
-      modifiedTime: p.updatedAt,
-    },
-  };
+  if (r.kind === "page") return itemMetadata(r.page, "website");
+  return itemMetadata(r.post);
 }
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const r = await resolve((await params).path);
-  if (!r) notFound();
-  if (r.kind === "post") return <PostView post={r.post} />;
+  if (!r) {
+    await followRedirect((await params).path);
+    notFound();
+  }
+  if (r.kind === "page") return <PageView page={r.page} />;
+  if (r.kind === "post") {
+    const { byKey, byPath } = await getCategoryMaps();
+    const crumbs: { href: string; label: string }[] = [];
+    for (let c = r.post.categories.map((k) => byKey.get(k)).find(Boolean); c; c = c.parent ? byPath.get(c.parent) : undefined)
+      crumbs.unshift({ href: `/${c.path}/`, label: c.title });
+    return (
+      <>
+        <JsonLd data={articleSchema(r.post, crumbs)} />
+        <PostView post={r.post} />
+      </>
+    );
+  }
   if (r.category.path === "blog") return <BlogIndex posts={await getAllPosts()} />;
   return <CategoryView category={r.category} posts={await getPostsForCategory(r.category.path)} />;
 }

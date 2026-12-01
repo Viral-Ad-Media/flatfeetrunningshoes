@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteChrome } from "@/components/site-chrome";
+import { getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -17,7 +19,16 @@ const poppins = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings();
+  return {
+    ...baseMetadata,
+    // Settings > Reading > "Discourage search engines from indexing this site"
+    ...(s.blog_public === "0" ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+
+const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}: Shoes, Insoles and Foot Care for Flat Feet`, template: `%s | ${site.name}` },
   description: site.description,
@@ -32,11 +43,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteChrome>
+          <SiteHeader />
+        </SiteChrome>
         <main id="main" className="flex-1">
           {children}
         </main>
-        <SiteFooter />
+        <SiteChrome>
+          <SiteFooter />
+        </SiteChrome>
       </body>
     </html>
   );

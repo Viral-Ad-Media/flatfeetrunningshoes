@@ -11,8 +11,7 @@
  *     { "name": "...", "image": "/uploads/...", "url": "https://..." }
  *     ```
  *
- * The admin panel owns where products are stored (src/lib/products.ts);
- * `getProductsByIds` here is a stub until that lands.
+ * Saved products live in the products table (src/lib/products.ts).
  */
 
 import type { AffiliateProduct } from "./affiliate-types";
@@ -68,12 +67,4 @@ function safeUrl(u: string | undefined, allowRelative = false) {
   }
 }
 
-/**
- * Looks up saved products by id. No product store exists yet, so this returns
- * nothing and `[product id]` shortcodes render as empty until the admin panel
- * adds one.
- */
-export async function getProductsByIds(ids: string[]): Promise<AffiliateProduct[]> {
-  void ids;
-  return [];
-}
+export { getProductsByIds } from "./products";
