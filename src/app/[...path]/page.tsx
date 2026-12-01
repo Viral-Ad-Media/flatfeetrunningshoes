@@ -4,7 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
-import { getAllPosts, getPost, getPostsForCategory, getRelated, readingTime, type Post } from "@/lib/content";
+import { JsonLd } from "@/components/json-ld";
+import { expandBlocks } from "@/lib/blocks";
+import { PageView } from "@/components/page-view";
+import { WidgetArea } from "@/components/widget-area";
+import { getAllPosts, getCategoryMaps, getPage, getPost, getPostsForCategory, getRelated, readingTime, type Post } from "@/lib/content";
+import { followRedirect } from "@/lib/redirects";
+import { articleSchema, itemMetadata } from "@/lib/seo/meta";
 import { headings, renderMarkdown, withHeadingIds } from "@/lib/markdown";
 import { categories, categoryByKey, categoryByPath, site, type Category } from "@/lib/site";
 
@@ -20,11 +26,13 @@ export async function generateStaticParams(): Promise<Params[]> {
 
 async function resolve(path: string[]) {
   const joined = path.join("/");
-  const category = categoryByPath.get(joined);
+  const category = (await getCategoryMaps()).byPath.get(joined);
   if (category) return { kind: "category" as const, category };
   if (path.length === 1) {
     const post = await getPost(path[0]);
     if (post) return { kind: "post" as const, post };
+    const page = await getPage(path[0]);
+    if (page) return { kind: "page" as const, page };
   }
   return null;
 }
@@ -39,26 +47,30 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       alternates: { canonical: `/${r.category.path}/` },
     };
   }
-  const p = r.post;
-  return {
-    title: p.title,
-    description: p.description,
-    alternates: { canonical: `/${p.slug}/` },
-    openGraph: {
-      type: "article",
-      title: p.title,
-      description: p.description,
-      images: [{ url: p.image }],
-      publishedTime: p.publishedAt,
-      modifiedTime: p.updatedAt,
-    },
-  };
+  if (r.kind === "page") return itemMetadata(r.page, "website");
+  return itemMetadata(r.post);
 }
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const r = await resolve((await params).path);
-  if (!r) notFound();
-  return r.kind === "post" ? <PostView post={r.post} /> : <CategoryView category={r.category} />;
+  if (!r) {
+    await followRedirect((await params).path);
+    notFound();
+  }
+  if (r.kind === "page") return <PageView page={r.page} />;
+  if (r.kind === "post") {
+    const { byKey, byPath } = await getCategoryMaps();
+    const crumbs: { href: string; label: string }[] = [];
+    for (let c = r.post.categories.map((k) => byKey.get(k)).find(Boolean); c; c = c.parent ? byPath.get(c.parent) : undefined)
+      crumbs.unshift({ href: `/${c.path}/`, label: c.title });
+    return (
+      <>
+        <JsonLd data={articleSchema(r.post, crumbs)} />
+        <PostView post={r.post} />
+      </>
+    );
+  }
+  return <CategoryView category={r.category} />;
 }
 
 function trail(cat: Category | undefined): { href: string; label: string }[] {
@@ -77,7 +89,7 @@ const fmt = (iso: string) =>
 async function PostView({ post }: { post: Post }) {
   const primary = post.categories.map((k) => categoryByKey.get(k)).find(Boolean);
   const toc = headings(post.body);
-  const html = withHeadingIds(renderMarkdown(post.body));
+  const html = expandBlocks(withHeadingIds(renderMarkdown(post.body)));
   const related = await getRelated(post);
   const updated = post.updatedAt && post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10);
 
@@ -118,7 +130,7 @@ async function PostView({ post }: { post: Post }) {
       <div className="mx-auto mt-10 grid max-w-6xl gap-10 px-4 lg:grid-cols-[1fr_minmax(0,46rem)_1fr]">
         <div className="hidden lg:block" />
         <div>
-          {toc.length > 2 && (
+          {toc.length > 2 && post.showToc !== false && (
             <nav aria-label="On this page" className="mb-8 rounded-2xl border border-line bg-sky/60 p-5">
               <p className="text-sm font-semibold text-navy">On this page</p>
               <ol className="mt-3 space-y-1.5 text-sm">
@@ -141,7 +153,7 @@ async function PostView({ post }: { post: Post }) {
             weeks or keeps you from running, see a doctor, podiatrist or physiotherapist.
           </aside>
         </div>
-        <div />
+        <WidgetArea area="article-sidebar" className="hidden lg:block lg:pt-2" />
       </div>
 
       {related.length > 0 && (

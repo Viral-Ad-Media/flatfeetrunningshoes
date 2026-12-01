@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { mainNav } from "@/lib/site";
+import { getMenu } from "@/lib/settings";
 import { Logo } from "./logo";
 
-export function SiteHeader() {
+/** Links come from Appearance > Menus (Primary). */
+export async function SiteHeader() {
+  const mainNav = await getMenu("primary");
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3">
