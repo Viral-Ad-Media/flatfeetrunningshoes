@@ -29,5 +29,11 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|uploads|favicon.ico|icon|admin).*)"],
+  // Only the old spam and WordPress URLs handled above. Matching every page ran this
+  // function on each request, even for pages served from the CDN.
+  matcher: [
+    "/(women|kids)/:path*",
+    "/(wp-.*)",
+    "/((?!_next|api|uploads|favicon.ico|icon|admin).*\\.php)",
+  ],
 };

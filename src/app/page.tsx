@@ -4,7 +4,7 @@ import { PostCard } from "@/components/post-card";
 import { getAllPosts, getPostsForCategory } from "@/lib/content";
 import { site } from "@/lib/site";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 const topics = [
   { href: "/men/mens-shoes/running/", title: "Running shoes", text: "Stability and support picks for flat feet." },

@@ -10,7 +10,7 @@ import { followRedirect } from "@/lib/redirects";
 import { articleSchema, itemMetadata } from "@/lib/seo/meta";
 import { categories } from "@/lib/site";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 type Params = { path: string[] };
