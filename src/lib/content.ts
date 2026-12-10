@@ -105,19 +105,32 @@ const byDateDesc = (a: Post, b: Post) => b.publishedAt.localeCompare(a.published
  */
 export const getAllPosts = cache(async (): Promise<Post[]> => {
   if (db) {
-    try {
-      const rows = await db
-        .select()
-        .from(posts)
-        .where(eq(posts.status, "published"))
-        .orderBy(desc(posts.publishedAt));
-      if (rows.length) return rows.map(fromRow);
-    } catch (e) {
-      // The database hasn't had drizzle/0001_wp_admin.sql applied yet. Serve the
-      // Markdown files rather than taking the whole site down.
-      console.error("posts query failed, using content/posts instead:", (e as Error).message);
+    // The Neon HTTP driver occasionally fails a request outright (logged in production
+    // since 1 December as "posts query failed"), so try twice. If both fail on a deployment,
+    // where the Markdown files are not in the bundle, rethrow the database error: a cached
+    // page then keeps serving its last good copy instead of being replaced by an empty one.
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const rows = await db
+          .select()
+          .from(posts)
+          .where(eq(posts.status, "published"))
+          .orderBy(desc(posts.publishedAt));
+        if (rows.length) return rows.map(fromRow);
+        break;
+      } catch (e) {
+        const cause = (e as { cause?: unknown }).cause;
+        console.error(
+          `posts query failed (attempt ${attempt} of 2):`,
+          cause instanceof Error ? cause.message : (cause ?? (e as Error).message),
+        );
+        if (attempt === 1) await new Promise((r) => setTimeout(r, 250));
+        else if (!fs.existsSync(CONTENT_DIR)) throw e;
+      }
     }
   }
+  // Used when there is no database (local development) or it has not had
+  // drizzle/0001_wp_admin.sql applied yet.
   return readFilePosts().sort(byDateDesc);
 });
 
