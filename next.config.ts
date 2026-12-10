@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 import { legacyRedirects } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
+  images: {
+    // Vercel bills each generated image variant. Keep a variant for 31 days once it has
+    // been made. The default is far shorter, so the same images were regenerated all month.
+    minimumCacheTTL: 2678400,
+  },
   trailingSlash: true,
   poweredByHeader: false,
   // Media uploads are sent in 3 MB pieces (see src/components/admin/upload.ts).
