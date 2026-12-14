@@ -15,8 +15,17 @@ type SeoItem = {
   ogTitle: string;
   ogDescription: string;
   image?: string;
+  imageAlt?: string;
   publishedAt?: string | Date;
   updatedAt?: string | Date;
+};
+
+/** The site-wide share card from src/app/opengraph-image.png (regenerate with scripts/brand/generate.cjs). */
+export const defaultShareImage = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: `${site.name}: running shoes, insoles and foot care for flat feet`,
 };
 
 const iso = (d?: string | Date) => (d instanceof Date ? d.toISOString() : d);
@@ -32,6 +41,9 @@ export async function itemMetadata(item: SeoItem, kind: "article" | "website" = 
   const title = resolveSeoTitle(item, s.post_title_template, s);
   const description = resolveSeoDescription(item);
   const canonical = item.canonicalUrl.trim() || `/${item.slug}/`;
+  // A page's own openGraph replaces the layout's, so restate the site fields and pick an image:
+  // the featured image when there is one, otherwise the default share card.
+  const image = item.image ? { url: item.image, alt: item.imageAlt || item.title } : defaultShareImage;
   return {
     title: { absolute: title },
     description,
@@ -42,10 +54,17 @@ export async function itemMetadata(item: SeoItem, kind: "article" | "website" = 
       title: item.ogTitle.trim() || title,
       description: item.ogDescription.trim() || description,
       url: canonical,
-      ...(item.image ? { images: [{ url: item.image }] } : {}),
+      siteName: site.name,
+      locale: "en_US",
+      images: [image],
       ...(kind === "article" ? { publishedTime: iso(item.publishedAt), modifiedTime: iso(item.updatedAt) } : {}),
     },
-    twitter: { card: "summary_large_image", title: item.ogTitle.trim() || title, description: item.ogDescription.trim() || description },
+    twitter: {
+      card: "summary_large_image",
+      title: item.ogTitle.trim() || title,
+      description: item.ogDescription.trim() || description,
+      images: [image],
+    },
   };
 }
 

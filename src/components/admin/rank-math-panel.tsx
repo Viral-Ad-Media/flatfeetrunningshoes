@@ -139,7 +139,10 @@ export function RankMathPanel(p: Props) {
           </div>
           <div className={`serp ${device}`}>
             <div className="serp-url">
-              <span className="serp-favicon">FF</span>
+              <span className="serp-favicon">
+                {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG */}
+                <img src="/icon.svg" alt="" width={18} height={18} />
+              </span>
               <span>
                 {p.siteName}
                 <small>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -32,9 +32,13 @@ const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}: Shoes, Insoles and Foot Care for Flat Feet`, template: `%s | ${site.name}` },
   description: site.description,
+  applicationName: site.name,
+  appleWebApp: { title: site.shortName },
   openGraph: { siteName: site.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#123a63" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
