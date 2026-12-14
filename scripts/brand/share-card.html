@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Poppins; font-weight: 500; src: url("../../src/fonts/poppins-500.woff2"); }
+  @font-face { font-family: Poppins; font-weight: 600; src: url("../../src/fonts/poppins-600.woff2"); }
+  @font-face { font-family: Poppins; font-weight: 800; src: url("../../src/fonts/poppins-800.woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    font-family: Poppins, sans-serif;
+    color: #fff;
+    background: radial-gradient(circle at 85% 20%, #1d4f82 0%, #123a63 42%, #0b2744 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .print { position: absolute; right: -40px; top: 40px; width: 560px; height: 560px; opacity: 0.09; }
+  .print .toe-big { fill: #fff; }
+  .wrap { position: absolute; inset: 0; padding: 72px 80px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .brand svg { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.12); }
+  .name { font-weight: 800; font-size: 40px; letter-spacing: -0.02em; line-height: 1; }
+  .sub { margin-top: 8px; font-weight: 600; font-size: 16px; letter-spacing: 0.22em; text-transform: uppercase; color: #a9c1db; }
+  h1 { margin-top: 64px; font-weight: 800; font-size: 66px; line-height: 1.08; letter-spacing: -0.025em; max-width: 860px; }
+  h1 em { font-style: normal; color: #ff7a5f; }
+  p { margin-top: 22px; font-weight: 500; font-size: 26px; line-height: 1.4; color: #c9d8e8; max-width: 760px; }
+  .foot { margin-top: auto; display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 24px; color: #fff; }
+  .bar { width: 56px; height: 6px; border-radius: 3px; background: #e5482d; }
+</style>
+</head>
+<body>
+  <svg class="print" viewBox="0 0 64 64">__PRINT__</svg>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#123a63"/>__MARK__</svg>
+      <div>
+        <div class="name">FlatFeet</div>
+        <div class="sub">Running Shoes</div>
+      </div>
+    </div>
+    <h1>Running shoes, insoles and foot care for <em>flat feet</em></h1>
+    <p>Honest, practical guides for runners with low arches.</p>
+    <div class="foot"><span class="bar"></span>flatfeetrunningshoes.com</div>
+  </div>
+</body>
+</html>
