@@ -1,7 +1,31 @@
+/**
+ * The canonical production address. Vercel serves the site on www.flatfeetrunningshoes.com and
+ * 308-redirects the bare domain to it, so every sitemap, canonical and Open Graph URL must use www.
+ */
+export const PRODUCTION_URL = "https://www.flatfeetrunningshoes.com";
+
+/**
+ * NEXT_PUBLIC_SITE_URL can override the address (e.g. for a staging domain), but a *.vercel.app
+ * host or the bare domain that redirects is never used: either would point search engines at URLs
+ * that redirect or that duplicate the real site.
+ */
+function canonicalSiteUrl(raw: string | undefined) {
+  const value = raw?.trim();
+  if (!value) return PRODUCTION_URL;
+  try {
+    const u = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
+    if (u.hostname.endsWith(".vercel.app")) return PRODUCTION_URL;
+    if (u.hostname === "flatfeetrunningshoes.com") return PRODUCTION_URL;
+    return `${u.protocol}//${u.host}`;
+  } catch {
+    return PRODUCTION_URL;
+  }
+}
+
 export const site = {
   name: "Flat Feet Running Shoes",
   shortName: "FlatFeet",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://flatfeetrunningshoes.com",
+  url: canonicalSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   description:
     "Honest, practical guides to running shoes, insoles and foot care for runners with flat feet.",
 };
